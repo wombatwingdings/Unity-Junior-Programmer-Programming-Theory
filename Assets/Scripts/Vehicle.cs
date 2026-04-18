@@ -18,7 +18,7 @@ public class Vehicle : Entity
     {
         if (movingTime > 0)
         {
-            transform.Translate(Vector3.forward * Time.deltaTime * speed);
+            transform.Translate(Vector3.forward * Time.deltaTime * Speed);
             movingTime -= Time.deltaTime;
             if (movingTime <= 0f)
             {

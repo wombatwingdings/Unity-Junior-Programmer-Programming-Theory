@@ -11,6 +11,6 @@ public class Barrel : Entity
 
     public override void MoveForward()
     {
-        rb.AddForce(Vector3.forward*400);
+        rb.AddForce(Vector3.forward*400*Speed);
     }
 }

@@ -17,11 +17,11 @@ public class Person : Entity
         ProcessWalk();
     }
 
-    private void ProcessWalk()
+    protected void ProcessWalk()
     {
         if (movingTime > 0)
         {
-            transform.Translate(Vector3.forward * Time.deltaTime * speed);
+            transform.Translate(Vector3.forward * Time.deltaTime * Speed);
             movingTime -= Time.deltaTime;
             if (movingTime <= 0f)
             {
@@ -31,13 +31,13 @@ public class Person : Entity
 
     }
 
-    private void StopWalk()
+    protected void StopWalk()
     {
         movingTime = 0f;
         animator.SetFloat("Speed_f", 0);
     }
 
-    private void StartWalk()
+    protected void StartWalk()
     {
         movingTime = 3f;
         animator.SetFloat("Speed_f", 0.5f);
