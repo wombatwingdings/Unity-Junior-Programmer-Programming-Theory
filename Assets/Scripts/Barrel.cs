@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class Barrel : Entity
 {
@@ -12,5 +13,10 @@ public class Barrel : Entity
     public override void MoveForward()
     {
         rb.AddForce(Vector3.forward*400*Speed);
+    }
+
+    public override void MoveBackward()
+    {
+        rb.AddForce(Vector3.back * 400 * Speed);
     }
 }

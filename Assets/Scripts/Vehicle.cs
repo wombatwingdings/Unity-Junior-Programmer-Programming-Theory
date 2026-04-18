@@ -18,7 +18,12 @@ public class Vehicle : Entity
     {
         if (movingTime > 0)
         {
-            transform.Translate(Vector3.forward * Time.deltaTime * Speed);
+            Vector3 dir = Vector3.forward;
+            if (!forwards)
+            {
+                dir = Vector3.back;
+            }
+            transform.Translate(dir * Time.deltaTime * Speed);
             movingTime -= Time.deltaTime;
             if (movingTime <= 0f)
             {
@@ -27,10 +32,11 @@ public class Vehicle : Entity
         }
     }
 
-    public void Drive()
+    public void Drive(bool fwd)
     {
         Debug.Log("Vehicle is driving");
         movingTime = 2f;
+        forwards = fwd;
     }
 
     public void Stop()
@@ -40,6 +46,11 @@ public class Vehicle : Entity
 
     public override void MoveForward()
     {
-        Drive();
+        Drive(true);
+    }
+
+    public override void MoveBackward()
+    {
+        Drive(false);
     }
 }

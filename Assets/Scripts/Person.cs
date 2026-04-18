@@ -1,4 +1,5 @@
 using System.Runtime.CompilerServices;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class Person : Entity
@@ -21,7 +22,12 @@ public class Person : Entity
     {
         if (movingTime > 0)
         {
-            transform.Translate(Vector3.forward * Time.deltaTime * Speed);
+            Vector3 dir = Vector3.forward;
+            if (!forwards)
+            {
+                dir = Vector3.back;
+            }
+            transform.Translate(dir * Time.deltaTime * Speed);
             movingTime -= Time.deltaTime;
             if (movingTime <= 0f)
             {
@@ -37,15 +43,22 @@ public class Person : Entity
         animator.SetFloat("Speed_f", 0);
     }
 
-    protected void StartWalk()
+    protected void StartWalk(bool fwd)
     {
         movingTime = 3f;
+        forwards = fwd;
         animator.SetFloat("Speed_f", 0.5f);
     }
 
     public override void MoveForward()
     {
         Debug.Log("Move fwd");
-        StartWalk();
+        StartWalk(true);
+    }
+
+    public override void MoveBackward()
+    {
+        Debug.Log("Move fwd");
+        StartWalk(false);
     }
 }

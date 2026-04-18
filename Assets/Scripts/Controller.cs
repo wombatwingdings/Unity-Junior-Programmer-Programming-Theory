@@ -11,11 +11,19 @@ public class Controller : MonoBehaviour
     {
     }
 
-    public void DoAction()
+    public void DoActionMoveForwards()
     {
         foreach (Entity ent in objs)
         {
             ent.MoveForward();
+        }
+    }
+
+    public void DoActionMoveBack()
+    {
+        foreach (Entity ent in objs)
+        {
+            ent.MoveBackward();
         }
     }
 

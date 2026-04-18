@@ -5,6 +5,7 @@ public abstract class Entity : MonoBehaviour
 {
     private float speed = 1.0f;
     private string entityName;
+    protected bool forwards = true;
     public float Speed {
         get { return speed; }
         set {
@@ -29,6 +30,7 @@ public abstract class Entity : MonoBehaviour
     }
     protected float movingTime = 0f;
     public abstract void MoveForward();
+    public abstract void MoveBackward();
     protected Entity()
     {
     }
