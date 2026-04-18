@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public class Barrel : Entity
+public class Barrel : Entity // INHERITANCE
 {
     Rigidbody rb;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -10,6 +10,7 @@ public class Barrel : Entity
         rb = GetComponent<Rigidbody>();
     }
 
+    // POLYMORPHISM
     public override void MoveForward()
     {
         rb.AddForce(Vector3.forward*400*Speed);

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Vehicle : Entity
+public class Vehicle : Entity // INHERITANCE
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -14,6 +14,7 @@ public class Vehicle : Entity
         ProcessDrive();
     }
 
+    // ABSTRACTION
     protected void ProcessDrive()
     {
         if (movingTime > 0)
@@ -44,6 +45,7 @@ public class Vehicle : Entity
         Debug.Log("Vehicle stop");
     }
 
+    // POLYMORPHISM
     public override void MoveForward()
     {
         Drive(true);

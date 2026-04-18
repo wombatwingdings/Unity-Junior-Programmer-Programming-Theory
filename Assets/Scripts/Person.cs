@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
-public class Person : Entity
+public class Person : Entity // INHERITANCE
 {
     private Animator animator;
 
@@ -18,6 +18,7 @@ public class Person : Entity
         ProcessWalk();
     }
 
+    // ABSTRACTION
     protected void ProcessWalk()
     {
         if (movingTime > 0)
@@ -50,6 +51,7 @@ public class Person : Entity
         animator.SetFloat("Speed_f", 0.5f);
     }
 
+    // POLYMORPHISM
     public override void MoveForward()
     {
         Debug.Log("Move fwd");

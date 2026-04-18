@@ -6,6 +6,8 @@ public abstract class Entity : MonoBehaviour
     private float speed = 1.0f;
     private string entityName;
     protected bool forwards = true;
+
+    // ENCAPSULATION
     public float Speed {
         get { return speed; }
         set {
@@ -17,6 +19,8 @@ public abstract class Entity : MonoBehaviour
             speed = value;
         }
     }
+
+    // ENCAPSULATION
     public string Name
     {
         get { return entityName; }
@@ -29,6 +33,8 @@ public abstract class Entity : MonoBehaviour
         }
     }
     protected float movingTime = 0f;
+
+    // POLYMORPHISM
     public abstract void MoveForward();
     public abstract void MoveBackward();
     protected Entity()

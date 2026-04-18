@@ -13,6 +13,7 @@ public class Controller : MonoBehaviour
 
     public void DoActionMoveForwards()
     {
+        // POLYMORPHISM
         foreach (Entity ent in objs)
         {
             ent.MoveForward();
@@ -21,6 +22,7 @@ public class Controller : MonoBehaviour
 
     public void DoActionMoveBack()
     {
+        // POLYMORPHISM
         foreach (Entity ent in objs)
         {
             ent.MoveBackward();
