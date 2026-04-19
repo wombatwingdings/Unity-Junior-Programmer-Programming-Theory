@@ -32,11 +32,11 @@ public abstract class Entity : MonoBehaviour
             entityName = value;
         }
     }
-    protected float movingTime = 0f;
 
     // POLYMORPHISM
     public abstract void MoveForward();
     public abstract void MoveBackward();
+
     protected Entity()
     {
     }

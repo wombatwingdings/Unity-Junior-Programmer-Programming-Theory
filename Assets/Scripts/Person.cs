@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
-public class Person : Entity // INHERITANCE
+public class Person : Powered // INHERITANCE
 {
     private Animator animator;
 
@@ -12,39 +12,14 @@ public class Person : Entity // INHERITANCE
         animator = GetComponent<Animator>();
     }
 
-    // Update is called once per frame
-    override public void Update()
+    // INHERITANCE
+    protected override void Stopped()
     {
-        ProcessWalk();
-    }
-
-    // ABSTRACTION
-    protected void ProcessWalk()
-    {
-        if (movingTime > 0)
-        {
-            Vector3 dir = Vector3.forward;
-            if (!forwards)
-            {
-                dir = Vector3.back;
-            }
-            transform.Translate(dir * Time.deltaTime * Speed);
-            movingTime -= Time.deltaTime;
-            if (movingTime <= 0f)
-            {
-                StopWalk();
-            }
-        }
-
-    }
-
-    protected void StopWalk()
-    {
-        movingTime = 0f;
+        base.Stopped();
         animator.SetFloat("Speed_f", 0);
     }
 
-    protected void StartWalk(bool fwd)
+    private void StartWalk(bool fwd)
     {
         movingTime = 3f;
         forwards = fwd;
@@ -54,13 +29,13 @@ public class Person : Entity // INHERITANCE
     // POLYMORPHISM
     public override void MoveForward()
     {
-        Debug.Log("Move fwd");
+        base.MoveForward();
         StartWalk(true);
     }
 
     public override void MoveBackward()
     {
-        Debug.Log("Move fwd");
+        base.MoveBackward();
         StartWalk(false);
     }
 }
